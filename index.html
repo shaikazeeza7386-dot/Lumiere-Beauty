@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumière Beauté | Ethereal Radiance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#474744",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#725c5a",
+                    "background": "#fcf9f8",
+                    "secondary-fixed-dim": "#f3baa5",
+                    "surface-container-high": "#eae7e7",
+                    "surface-container-highest": "#e4e2e1",
+                    "outline-variant": "#d2c3c1",
+                    "primary-fixed": "#f9dcd9",
+                    "on-tertiary-fixed": "#1b1c1a",
+                    "inverse-primary": "#dcc0bd",
+                    "primary-fixed-dim": "#dcc0bd",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#653d2d",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#4f4443",
+                    "on-secondary-container": "#7a4f3f",
+                    "surface-variant": "#e4e2e1",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#6f5957",
+                    "on-primary-fixed-variant": "#564240",
+                    "tertiary": "#5e5e5c",
+                    "on-primary-fixed": "#271816",
+                    "inverse-on-surface": "#f3f0f0",
+                    "tertiary-fixed": "#e4e2de",
+                    "primary-container": "#f4d7d4",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#1b1c1c",
+                    "outline": "#817473",
+                    "surface": "#fcf9f8",
+                    "secondary": "#805443",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#6f5957",
+                    "inverse-surface": "#303030",
+                    "tertiary-container": "#dfddd9",
+                    "secondary-container": "#ffc4af",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-container": "#61615e",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c8c6c3",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#ffdbce",
+                    "on-background": "#1b1c1c",
+                    "surface-container": "#f0eded",
+                    "surface-bright": "#fcf9f8",
+                    "on-secondary-fixed": "#311306"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-xl": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Playfair Display"],
+                    "label-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.03em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(128, 84, 67, 0.2);
+        }
+        .service-card:hover .service-image {
+            transform: scale(1.05);
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 glass-nav shadow-sm">
+<nav class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-2 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary text-headline-md" data-icon="spa">spa</span>
+<span class="font-headline-md text-headline-md tracking-widest text-secondary uppercase">LUMIÈRE BEAUTÉ</span>
+</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-secondary border-b-2 border-secondary transition-colors duration-300" href="#home">Home</a>
+<a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#about">About</a>
+<a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#services">Services</a>
+<a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#gallery">Gallery</a>
+<a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#contact">Contact</a>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-md hover:opacity-90 active:scale-95 transition-all">Book Now</button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-secondary" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-3xl" data-icon="menu">menu</span>
+</button>
+</nav>
+<!-- Mobile Dropdown -->
+<div class="hidden md:hidden bg-surface-container-low px-margin-mobile py-6 flex flex-col gap-4 border-t border-outline-variant" id="mobile-menu">
+<a class="font-label-md text-secondary" href="#home" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+<a class="font-label-md text-on-surface-variant" href="#about" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About</a>
+<a class="font-label-md text-on-surface-variant" href="#services" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Services</a>
+<a class="font-label-md text-on-surface-variant" href="#gallery" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Gallery</a>
+<a class="font-label-md text-on-surface-variant" href="#contact" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20" id="home">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40 grayscale-[0.2]" data-alt="A high-end, serene beauty salon interior with soft natural light streaming through large windows. The space features minimalist white furniture, plush cream-colored chairs, and elegant rose gold accents. The atmosphere is calm and luxurious, with a shallow depth of field focusing on a delicate floral arrangement in the foreground. Professional photography with high-key lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9TZeWK-4ILgRERJTnvvD0TjWQQWvWI2AsHsUgbX9JQ5zHpncp3Npqkif66ZI9Y171mak0J1qMbVbe75r0ePrZ3ueemkW9YB1ZP5q-mSayolXVZwM4cRPslEeQMnBjyWcJ6QEg46sCoTVs4Ae8iNl9bLsh0f3tAy0iSGH42bElpYb45KS6YZf1WvfgISEx1jFRw6FX7jcIx8uEAMjTkgdaIPPL9J2QHw5p8_MuFgpjLgOfOL72e4mi')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-background/0 via-background/20 to-background"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile max-w-4xl mx-auto">
+<span class="inline-block font-label-md text-secondary tracking-[0.3em] uppercase mb-6 opacity-0 animate-[fadeInUp_1s_ease-out_forwards]">Est. 2024</span>
+<h1 class="font-headline-xl text-headline-xl md:text-[80px] text-on-surface mb-8 leading-none opacity-0 animate-[fadeInUp_1s_ease-out_0.3s_forwards]">
+                    Your Inner Radiance, <br/> <span class="text-secondary italic font-normal">Reimagined.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto opacity-0 animate-[fadeInUp_1s_ease-out_0.6s_forwards]">
+                    Step into a world of curated serenity and timeless elegance. We specialize in bespoke treatments that honor your unique beauty.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6 opacity-0 animate-[fadeInUp_1s_ease-out_0.9s_forwards]">
+<a class="w-full sm:w-auto bg-secondary text-on-secondary px-10 py-4 rounded-full font-label-md hover:scale-105 active:scale-95 transition-all shadow-lg shadow-secondary/20" href="#services">Explore Services</a>
+<a class="w-full sm:w-auto text-on-surface font-label-md border-b border-secondary hover:text-secondary transition-colors py-2" href="#about">Discover Our Story</a>
+</div>
+</div>
+<!-- Floating Decoration -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="expand_more">expand_more</span>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<div class="lg:col-span-5 relative">
+<div class="aspect-[4/5] bg-cover bg-center rounded-lg shadow-xl" data-alt="A portrait of a serene woman with flawless skin, her eyes closed in relaxation as soft sunlight hits her face. She is surrounded by delicate, pale pink rose petals and soft shadows of plants. The aesthetic is clean, ethereal, and high-fashion, emphasizing a natural glow and refined luxury. Professional studio lighting with a soft-focus background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuUBHMSQIjY5wCvJKqgmhoUc52pK8iq8tYMmk0x8wsUMZx2FeTdiC3OT1eXIKB5tvsLGCXFnEwmOoB927_CXFtk3Hz6ppj6wrERQD5IkBZX1LVALq3Qfo5vXcsjWuiaLpF6gMpIRp1pLcF1_zr9pB7Th3IZATjGcM7oCojcqHzKV-eL930tCqgTlpZmkbXeL_BgZghv69dM44-VP6szSmmEqsLZJdqBxTe7_9vD3TfGG--nhy2SXHo')"></div>
+<div class="absolute -bottom-8 -right-8 w-48 h-48 bg-primary-container rounded-lg -z-10 hidden md:block"></div>
+</div>
+<div class="lg:col-span-6 lg:col-start-7">
+<span class="font-label-md text-secondary tracking-widest uppercase mb-4 block">The Philosophy</span>
+<h2 class="font-headline-lg text-headline-lg mb-6">Artistry in Every Detail</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                        Lumière Beauté was founded on the belief that beauty is a ritual, not a chore. Our space is a sanctuary designed to provide more than just a service—it's an escape from the noise of the modern world.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        We blend traditional wellness techniques with the latest in dermatological science. Every product in our collection is meticulously sourced for its purity and efficacy, ensuring that your skin, hair, and nails receive the royal treatment they deserve.
+                    </p>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<span class="block font-headline-md text-secondary mb-2">12+</span>
+<span class="font-label-sm text-on-tertiary-fixed-variant uppercase">Years Experience</span>
+</div>
+<div>
+<span class="block font-headline-md text-secondary mb-2">5k+</span>
+<span class="font-label-sm text-on-tertiary-fixed-variant uppercase">Happy Clients</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu/Price List (Bento Grid Style) -->
+<section class="py-section-gap bg-surface-container-low" id="menu">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">Service Menu</h2>
+<p class="font-body-md text-on-surface-variant max-w-xl mx-auto">Explore our most popular treatments curated for your ultimate rejuvenation.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Skin Rituals -->
+<div class="bg-surface p-8 rounded-lg shadow-sm border border-outline-variant hover:border-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 group-hover:scale-110 transition-transform block" data-icon="face">face</span>
+<h3 class="font-headline-md text-on-surface mb-6">Skin Rituals</h3>
+<ul class="space-y-4">
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Luminous Glow Facial</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$120</span>
+</li>
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">24K Gold Treatment</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$185</span>
+</li>
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Hydra-Infusion</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$145</span>
+</li>
+</ul>
+</div>
+<!-- Hair Artistry -->
+<div class="bg-surface p-8 rounded-lg shadow-sm border border-outline-variant hover:border-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 group-hover:scale-110 transition-transform block" data-icon="content_cut">content_cut</span>
+<h3 class="font-headline-md text-on-surface mb-6">Hair Artistry</h3>
+<ul class="space-y-4">
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Bespoke Color &amp; Gloss</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$210</span>
+</li>
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Signature Scalp Ritual</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$95</span>
+</li>
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Designer Cut &amp; Style</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$115</span>
+</li>
+</ul>
+</div>
+<!-- Wellness & Body -->
+<div class="bg-surface p-8 rounded-lg shadow-sm border border-outline-variant hover:border-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 group-hover:scale-110 transition-transform block" data-icon="self_improvement">self_improvement</span>
+<h3 class="font-headline-md text-on-surface mb-6">Wellness</h3>
+<ul class="space-y-4">
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Hot Stone Serenity</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$160</span>
+</li>
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Deep Tissue Therapy</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$140</span>
+</li>
+<li class="flex justify-between items-end gap-2">
+<span class="font-body-md text-on-surface-variant">Signature Body Scrub</span>
+<div class="flex-grow border-b border-dotted border-secondary mb-1"></div>
+<span class="font-label-md text-secondary">$110</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Services (Large Cards) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" id="services">
+<div class="flex items-center justify-between mb-16">
+<div>
+<span class="font-label-md text-secondary tracking-widest uppercase mb-4 block">Exquisite Care</span>
+<h2 class="font-headline-lg text-headline-lg">Signature Experiences</h2>
+</div>
+</div>
+<div class="flex gap-gutter overflow-x-auto pb-10 scroll-hide snap-x">
+<!-- Card 1 -->
+<div class="min-w-[300px] md:min-w-[400px] snap-center group service-card">
+<div class="relative overflow-hidden aspect-[3/4] rounded-lg border border-secondary mb-6">
+<div class="service-image absolute inset-0 bg-cover bg-center transition-transform duration-700" data-alt="A close-up shot of professional nail art being applied in a high-end salon. The nails are painted in a sophisticated blush pink with delicate gold foil accents. The hands are manicured to perfection, and the background is a soft, out-of-focus cream texture. The lighting is bright and airy, reflecting a clean and luxurious beauty standard." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8eICbywGW7gU8gOz-zGY2bPprTe8uRbWrFMevqusFTk56ZvJwa6p9vHU4mHfG6RNQFPnNOer796XuuD06RDjmketdA2CRupcgk0Pg2QM2lqC5k2j3KJOsejCf_VTSgrYvhxBwLd6VerEMh6r_4g4eJYLU3T0YwE3RZwUNLpAnAb0-3zsRH5MjvMTyCy0bqcw8swU0zcSs9-j-2-tFQmwXdcdfdqqFL5VXfAKcP8OsNkGaLyfPRlUz')"></div>
+<div class="absolute inset-0 bg-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<span class="font-label-sm text-secondary uppercase tracking-widest mb-2 block">Nail Artistry</span>
+<h3 class="font-headline-md text-on-surface mb-3">The Sculpted Manicure</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Advanced nail architecture using premium sustainable polishes and hand-painted artistry tailored to your style.</p>
+<a class="text-on-surface font-label-md border-b border-secondary hover:text-secondary transition-colors pb-1" href="#">View Gallery</a>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[300px] md:min-w-[400px] snap-center group service-card">
+<div class="relative overflow-hidden aspect-[3/4] rounded-lg border border-secondary mb-6">
+<div class="service-image absolute inset-0 bg-cover bg-center transition-transform duration-700" data-alt="A luxurious spa treatment scene where warm basalt stones are carefully placed on a person's back. The skin is glowing with natural oils, and a soft white orchid is placed nearby. The environment is dimly lit with warm, amber candlelight, creating an atmosphere of deep relaxation and prestigious wellness. Minimalist and high-end aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCN_TFd_rp4VrM4t0b-wgcP6oTiwRKEgN8IyTT84uO0QFkjwv2rPjzqAQuIpvJHMj_a7HhCOceYn1i5mMhHMbK4SeQI8LA6QXydtshKuu4xZWJczRzxa3ZDS9C9sxtBU7UcjZcFvcJeXO0ABtDc6VgEM8P3ck0Na_DphbvQdF_3NI-ywds6HpMGCFrqTbKrLImDpmnL7KFrfqpEutthCSX1D0aWZ6SeRYLTLQSuQ7UmKJiwZ4JInpyv')"></div>
+<div class="absolute inset-0 bg-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<span class="font-label-sm text-secondary uppercase tracking-widest mb-2 block">Holistic Wellness</span>
+<h3 class="font-headline-md text-on-surface mb-3">Basalt Stone Therapy</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Melt away tension with our signature heated stone massage designed to balance your energy centers and calm the mind.</p>
+<a class="text-on-surface font-label-md border-b border-secondary hover:text-secondary transition-colors pb-1" href="#">Book Session</a>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[300px] md:min-w-[400px] snap-center group service-card">
+<div class="relative overflow-hidden aspect-[3/4] rounded-lg border border-secondary mb-6">
+<div class="service-image absolute inset-0 bg-cover bg-center transition-transform duration-700" data-alt="A macro shot of liquid gold-infused serum being applied to flawless, glowing skin. The serum has a shimmering, iridescent quality, and the lighting highlights the smooth texture of the skin. The background is a soft beige linen texture, emphasizing a high-end, clinical-yet-luxurious skincare experience. Sophisticated and minimalist composition." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgh-v_3XfxuWik7lWPCB9qPvBroj5m3C4_mQ6xF6sb9Hx4oUYJMhI-R0a28ZsRw-wxR03htQGfUB5D9USfSgZsTj_hJitX7eVfaacO5dMgJ72zzmicT6QO8aDPa6fOvDduq1aemyPTfm0NV3ZFWdZ6zkKslh3OXW0Wxmdow46Pabmy4sLmgV-t_97L61HKq2p6lLpGjHbZTSW8TnS9jBmWbSm_XIK_HaWJrg8pzVeZ4GJ7zI0AGL2_')"></div>
+<div class="absolute inset-0 bg-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<span class="font-label-sm text-secondary uppercase tracking-widest mb-2 block">Dermatology</span>
+<h3 class="font-headline-md text-on-surface mb-3">Radiance Infusion Facial</h3>
+<p class="font-body-md text-on-surface-variant mb-6">A multi-step medical-grade facial that utilizes oxygen infusion and botanical stem cells for an instant, lit-from-within glow.</p>
+<a class="text-on-surface font-label-md border-b border-secondary hover:text-secondary transition-colors pb-1" href="#">Learn More</a>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-section-gap bg-background" id="gallery">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg">Visual Poetry</h2>
+<div class="w-24 h-px bg-secondary mx-auto mt-6"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-gutter auto-rows-[200px] md:auto-rows-[300px]">
+<div class="md:col-span-2 md:row-span-2 bg-cover bg-center rounded-lg shadow-md" data-alt="A wide-angle artistic shot of a high-end salon's styling area. Large circular mirrors with backlit warm LEDs are mounted on a textured cream wall. Sleek, modern black styling chairs sit in front of the mirrors. The floor is a polished light marble. The overall aesthetic is clean, professional, and very expensive-looking. Soft afternoon light fills the room." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtYeFV1tsQSDHBqlZ8nZbbUUFMaLlnABmCkySGpQxQY_DnnJbfeyHlgWNr97cGe7TfIjvx0cdv2dxBLHKWvWHHq6hr4VqQruDy-Ncw72Nv65M2p9kyrHb3jc10z3i8BEt-1TtkIsEUnBoZD7AytArFULcLIhVV3F5wiwffsjA5Qq3dCLS3f-whcek6zIm33acbQ3CTDRVoN_XOxbcZgVAeBvxaW1DJjG3-Njjo_6VkQpVfdTDt2_W5')"></div>
+<div class="bg-cover bg-center rounded-lg shadow-md" data-alt="Detail shot of a professional makeup palette with shimmering rose gold, champagne, and deep chocolate brown shades. A luxurious, fluffy makeup brush rests next to it. The background is a clean white marble surface. High-key lighting emphasizing the rich textures of the pigments." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDNXOmL_MibxE1NKzSnGFpMsWP0roC0x4wx3g9fAHN1pf6HkX-VRtnuPA90mkKvmOHs_XVxAahZtn_0dBdL2HZTFU9Ptrsg0n7hCkF82MDgVKnBzSpUdJJJgu2AZ0zGQOqtAuBo80_5Vb8Jh6HftkC1aQE_W2fysFk5mLnFwQPzwTwK9ditCT9AlkbsyqOIwW4rqU4SAF_JksjGXG1qukmHS0hfoVj1_gCQGWmOZty66MLZRJQOYjRZ')"></div>
+<div class="bg-cover bg-center rounded-lg shadow-md" data-alt="A close-up of a glass of infused spa water with cucumber slices and mint leaves, sitting on a rose gold tray next to a folded white plush towel. The setting is a serene waiting lounge. The lighting is soft and airy, creating a refreshing and welcoming atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCX06Kix3V_u0EEzJDMbSss1goBoGZMnIj-ORoP23SGxUJRk8vhZIP73G1nQMCufJC-avRYBcyFVKdbCizKB2c5UcwqwIfzYwR1Un4PUNuZ_cLA9eRt2EQAi2aaSNeV_MQZ7kcPQsnp7FiTPNuObZhESv12BSTq2aBtwunQllfceC9fWgzo2vKL4y-lXh4ofs_lgjkqUSI70pbOfPz3gtloFWB5ib9H5MNjEAkdZkpkl6ZsMmcY1Ed4')"></div>
+<div class="md:col-span-2 bg-cover bg-center rounded-lg shadow-md" data-alt="A model with long, flowing balayage hair in shades of honey and caramel. The hair is styled in loose, voluminous waves. She is looking away from the camera in a sophisticated pose. The background is a blurred beige studio setting. The lighting is soft and flattering, highlighting the hair's shine." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXB88uUWkr4V6B_DiX3EeappjjdOdsDYt2LwilfbTsOaxh9s7nZRmdqGYX2iOpNZh3f8AdWYepqg4ysbUOzz48PEZYXR_oHm6X4xjWkJr7XVt_5UxSFM-j0iSghLO9zWzRZtlW5BC0WhuV8PDmNKTgbHxBY6tlnooF9dSD0bdysY9Br_XNUqQHvO_sfAw_AT6rC0K4AFteTi7isN7rNudDeiDodpevLEA-RwL-H-pD7Pr0ADSeAI3f')"></div>
+<div class="bg-cover bg-center rounded-lg shadow-md" data-alt="Artistic macro shot of high-quality skincare products in frosted glass bottles with rose gold caps. The bottles are arranged on a minimalist stone pedestal. The mood is calm, expensive, and clinical yet beautiful. Minimalist lighting with soft shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoHGpG9tZ7Nt2kgY9HSPRXbqPAgXML7V-mz-TttkK6sSO6Xp9PKhyZQ2rZbKKSnl1AGMlWhGTguTKLbuqiZc5A3VSVl2UsCQygCtKPSiv-ym8DHf48JeEW7djBbEpbqLv1Ro7ccBMeUCQXM3sFSxAeEd4gySRKriJzJGN8LUXAgYG-pqw8rHcnlU2dAwiLW0X0FDzBg9Zzu2ogBhXZc3sg5wsdP0wmqVgHM3LVLMGdbc6y--7tbFw-')"></div>
+<div class="bg-cover bg-center rounded-lg shadow-md" data-alt="A tranquil massage room with a focus on a professionally made massage table covered in crisp, white linens and a small sprig of lavender. The lighting is warm and dim, coming from recessed ceiling lights. The atmosphere is deeply peaceful and therapeutic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCbojd32ddJjUEUX0PAcdQkbjy33n5N6Tv1lL0hImIUoYQ6B4mOAh9d_skgH1MhRaYQOYKWxpUaGihnGlzHfkuLuio3iwsvaNd50UeyIwsPMG0UOsPA-msBpLGjEvfmHtNOmuCb7oOX_51OhYdaq6qwe55cTpAQly_Z9ux1WUQSaLHGAu61ZoQDug4mpD7NBsSsoFu9cxnRJ1cUfzbR0lCM9JMYDI9ll4OrHvG8CJaHC6qymsYhGzQu')"></div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap bg-tertiary-container/30">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+<span class="material-symbols-outlined text-secondary text-5xl mb-8 opacity-40" data-icon="format_quote">format_quote</span>
+<div class="relative overflow-hidden max-w-3xl mx-auto">
+<div class="flex transition-transform duration-700 ease-in-out" id="testimonial-slider">
+<!-- Slide 1 -->
+<div class="min-w-full px-4">
+<p class="font-headline-md text-headline-md text-on-surface mb-8 italic">"The moment I walked in, I felt all my stress dissolve. The attention to detail and the personalized skincare plan they created for me has literally transformed my complexion."</p>
+<span class="font-label-md text-secondary uppercase tracking-widest">— Elena Richardson, Editorial Director</span>
+</div>
+<!-- Slide 2 -->
+<div class="min-w-full px-4">
+<p class="font-headline-md text-headline-md text-on-surface mb-8 italic">"Finally, a salon that understands modern luxury. The hair color work is exceptional, but it's the scalp ritual that keeps me coming back every single month."</p>
+<span class="font-label-md text-secondary uppercase tracking-widest">— Marcus Thorne, Architect</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center gap-4 mt-12">
+<button class="w-12 h-12 rounded-full border border-secondary text-secondary flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-all" onclick="moveSlider(-1)">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-secondary text-secondary flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-all" onclick="moveSlider(1)">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="contact">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-start">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-6">Begin Your Journey</h2>
+<p class="font-body-lg text-on-surface-variant mb-10">We invite you to reach out for bookings, consultations, or any inquiries. Your path to serenity starts here.</p>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<span class="font-label-md text-on-surface block mb-1">Our Studio</span>
+<p class="font-body-md text-on-surface-variant">124 Serenity Plaza, Wellness District, <br/>London, SW1A 1AA</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</div>
+<div>
+<span class="font-label-md text-on-surface block mb-1">Inquiries</span>
+<p class="font-body-md text-on-surface-variant">+44 (0) 20 7946 0123 <br/>hello@lumierebeaute.com</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<span class="font-label-md text-on-surface block mb-1">Ritual Hours</span>
+<p class="font-body-md text-on-surface-variant">Mon – Sat: 09:00 – 20:00 <br/>Sun: 10:00 – 16:00</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface p-10 rounded-lg shadow-xl border border-outline-variant">
+<form onsubmit="event.preventDefault(); alert('Message sent! We will contact you soon.');">
+<div class="space-y-6">
+<div>
+<label class="font-label-sm text-secondary uppercase block mb-2">Full Name</label>
+<input class="w-full bg-transparent border-b border-outline focus:border-secondary transition-colors py-3 px-0 focus:ring-0 outline-none placeholder:text-outline/40" placeholder="e.g. Julianne Smith" required="" type="text"/>
+</div>
+<div>
+<label class="font-label-sm text-secondary uppercase block mb-2">Email Address</label>
+<input class="w-full bg-transparent border-b border-outline focus:border-secondary transition-colors py-3 px-0 focus:ring-0 outline-none placeholder:text-outline/40" placeholder="julianne@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="font-label-sm text-secondary uppercase block mb-2">Inquiry Type</label>
+<select class="w-full bg-transparent border-b border-outline focus:border-secondary transition-colors py-3 px-0 focus:ring-0 outline-none appearance-none cursor-pointer">
+<option>Consultation Appointment</option>
+<option>General Inquiry</option>
+<option>Membership Program</option>
+<option>Gift Vouchers</option>
+</select>
+</div>
+<div>
+<label class="font-label-sm text-secondary uppercase block mb-2">Your Message</label>
+<textarea class="w-full bg-transparent border-b border-outline focus:border-secondary transition-colors py-3 px-0 focus:ring-0 outline-none placeholder:text-outline/40 resize-none" placeholder="How can we help you feel radiant?" rows="4"></textarea>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-4 rounded-full font-label-md hover:opacity-90 active:scale-95 transition-all mt-6 shadow-lg shadow-secondary/20" type="submit">Send Inquiry</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary-container dark:bg-surface-container-high w-full py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center md:text-left">
+<div>
+<div class="flex items-center justify-center md:justify-start gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary text-headline-md" data-icon="spa">spa</span>
+<span class="font-headline-md text-headline-md text-secondary uppercase tracking-widest">LUMIÈRE</span>
+</div>
+<p class="font-body-md text-on-tertiary-container mb-8 max-w-sm">Crafting moments of pure serenity through expert beauty care and luxury wellness rituals.</p>
+<div class="flex justify-center md:justify-start gap-6">
+<a class="text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="share">share</span></a>
+<a class="text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span></a>
+<a class="text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="mail">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface mb-8 uppercase tracking-widest">Explore</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#home">Home</a></li>
+<li><a class="font-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#about">About</a></li>
+<li><a class="font-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#services">Services</a></li>
+<li><a class="font-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#gallery">Gallery</a></li>
+<li><a class="font-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface mb-8 uppercase tracking-widest">The Studio</h4>
+<ul class="space-y-4">
+<li class="font-body-md text-on-tertiary-fixed-variant">124 Serenity Plaza, Wellness District</li>
+<li class="font-body-md text-on-tertiary-fixed-variant">London, SW1A 1AA</li>
+<li class="font-body-md text-on-tertiary-fixed-variant">+44 (0) 20 7946 0123</li>
+<li class="mt-8">
+<span class="font-label-md text-secondary border-b border-secondary pb-1 cursor-pointer">Join the Radiant Club</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 mt-20 pt-10 text-center px-margin-mobile">
+<p class="font-body-md text-on-tertiary-fixed-variant opacity-60">© 2024 Lumière Beauté. Serenity in every touch.</p>
+</div>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center z-40 active:scale-95 transition-transform md:hover:scale-110">
+<span class="material-symbols-outlined text-3xl" data-icon="calendar_month">calendar_month</span>
+</button>
+<script>
+        // Simple Testimonial Slider Logic
+        let currentSlide = 0;
+        const totalSlides = 2;
+
+        function moveSlider(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            
+            const slider = document.getElementById('testimonial-slider');
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Auto-slide every 8 seconds
+        setInterval(() => moveSlider(1), 8000);
+
+        // Smooth reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-[fadeIn_1s_ease-out_forwards]');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section h2, section p, .service-card').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Add fadeIn keyframe dynamic
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>
